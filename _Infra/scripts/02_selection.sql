@@ -129,3 +129,24 @@ from (
     from pricegroup
 ) t1
 order by t1.external_id;
+
+--продукты
+
+select p.id as external_id,
+       p.productid as code,
+       p.description as name
+from dbo.product p
+order by p.id;
+
+select 'insert into dim_products(external_id, code, name) values ('
+     + cast(t1.external_id as varchar(max)) + ','''
+     + t1.code + ''','''
+     + t1.name + ''''
+     + ');' as sql
+from (
+  select p.id external_id,
+         p.productid code,
+         p.description name
+  from dbo.product p
+) t1
+order by t1.external_id;

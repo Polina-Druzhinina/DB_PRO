@@ -7,6 +7,7 @@ begin
 	drop table if exists dim_storages;
 	drop table if exists dim_storage_operations_type;
 	drop table if exists dim_price_groups;
+	drop table if exists dim_products;
 	
 	drop sequence if exists seq_dim_ranges;
 	drop sequence if exists seq_dim_categories;
@@ -15,6 +16,18 @@ begin
 	drop sequence if exists seq_dim_storages;
 	drop sequence if exists seq_dim_storage_operations_type;
 	drop sequence if exists seq_dim_price_groups;
+	drop sequence if exists seq_dim_products;
+
+	create sequence seq_dim_products; 
+	comment on sequence seq_dim_products is 'Последовательность для таблицы dim_products';
+	create table dim_products
+	(
+	    id bigint primary key default nextval('public.seq_dim_products'),
+	    external_id bigint not null unique,
+	    code text,
+	    name text,
+	    date_add timestamp default now()
+	);
 	
 	-- Ресурсы единицы измерения
 	create sequence seq_dim_ranges;
